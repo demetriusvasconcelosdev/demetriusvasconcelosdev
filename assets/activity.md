@@ -4,29 +4,29 @@ Calendar window from 2025-12-22 through 2026-12-21 UTC.
 
 ## Public repositories
 
-- Owned repositories — 115
-- Authored commits on default branches — 1,931
+- Owned repositories — 126
+- Authored commits on default branches — 2,105
 - Stars received — 0
 - Followers — 2
-- Lines added — 137,108
-- Lines removed — 7,673
+- Lines added — 147,397
+- Lines removed — 7,915
 
 ## Contribution calendar
 
-- Contributions — 2,332
-- Pull requests opened — 0
+- Contributions — 2,510
+- Pull requests opened — 1
 - Issues opened — 0
 - Active days — 15
-- Current streak — 1 days
+- Current streak — 1 day
 - Longest streak in this window — 3 days
 
 ## Language share by bytes
 
-- TypeScript — 38.6%
-- Python — 11.6%
-- JavaScript — 10.9%
-- Go — 10.3%
-- CSS — 9.8%
+- TypeScript — 35.1%
+- Python — 14.5%
+- JavaScript — 11.5%
+- Go — 11.5%
+- CSS — 10.2%
 
 ## Active days
 
@@ -48,4 +48,4 @@ Dates omitted within the window have zero contributions.
 | 2026-10-15 | 24 |
 | 2026-10-17 | 52 |
 | 2026-10-19 | 211 |
-| 2026-12-21 | 1,857 |
+| 2026-12-21 | 2,035 |
