@@ -25,7 +25,7 @@ p{margin:0 0 16px}a{color:var(--link);text-decoration:none}img{max-width:100%;ve
 td,th{border:1px solid var(--border);padding:8px 12px;text-align:left}th:first-child{width:31%}
 blockquote{margin:0 0 16px;border-left:4px solid var(--border);padding:0 1em;color:var(--quote)}
 details{margin-top:16px}summary{cursor:pointer}
-@media(max-width:750px){main{padding:16px;margin:8px}h1{font-size:1.75rem}td,th{padding:6px}th:first-child{width:38%}}
+@media(min-width:768px) and (max-width:1024px){main{max-width:calc(100% - 310px)}}@media(max-width:750px){main{padding:16px;margin:8px}h1{font-size:1.75rem}td,th{padding:6px}th:first-child{width:38%}}
 `;
 const content = marked.parse(markdown);
 assert.equal((content.match(/<h1>/g) || []).length, 1);
@@ -56,7 +56,7 @@ try {
       assert.equal(pictures.length, 2);
       for (const url of pictures)
         assert(
-          url.endsWith((width <= 680 ? "-compact" : "") + "-" + theme + ".svg"),
+          url.endsWith((width <= 900 ? "-compact" : "") + "-" + theme + ".svg"),
           url,
         );
       assert(
