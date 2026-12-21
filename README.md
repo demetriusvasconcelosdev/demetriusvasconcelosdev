@@ -59,19 +59,24 @@ I’m deepening my work in cloud security and DevSecOps, and studying how to eva
 
 ## Engineering
 
-**Software engineering and system design**  
+### Software engineering and system design
+
 I put business rules behind small interfaces, so I can test decisions independently of a database, a message broker or a web framework.
 
-**Backend and full-stack development**  
+### Backend and full-stack development
+
 I design APIs and build the interfaces that consume them. I pay particular attention to input validation, accessible forms and recovery when a request fails.
 
-**Distributed systems and reliability**  
+### Distributed systems and reliability
+
 I use transactions for changes that must succeed together and queues for work that can finish later. I’m interested in observability that helps an engineer follow a failure across service boundaries.
 
-**Cloud, DevOps and DevSecOps**  
+### Cloud, DevOps and DevSecOps
+
 I use infrastructure as code and CI checks to make deployments repeatable. My current security focus is limiting what applications and automation can access.
 
-**Cybersecurity and AI engineering**  
+### Cybersecurity and AI engineering
+
 I’m studying identity boundaries, secure model integration and evaluation. I’m particularly interested in deciding when a person needs to review a model’s output.
 
 ## Technology
