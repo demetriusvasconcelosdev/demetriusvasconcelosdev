@@ -1,0 +1,22 @@
+{
+  "login": "demetriusvasconcelosdev",
+  "account_id": 277092098,
+  "name": "Demetrius Leonardo",
+  "prompt": "demetrius@github",
+  "fields": [
+    ["Role", "Senior Software Engineer"],
+    ["Location", "Ceará, Brazil"],
+    ["Focus", "Distributed systems"],
+    ["Backend", "Kotlin, Java, Node.js"],
+    ["Frontend", "React, Vue, Angular"],
+    ["Cloud", "AWS, Kubernetes"],
+    ["Security", "AppSec, IAM, DevSecOps"],
+    ["Exploring", "AI engineering & ML"],
+    ["Languages", "Portuguese, English"],
+    ["Interests", "Security, AI, BJJ"],
+    ["OS", "Arch Linux"],
+    ["WM", "Hyprland"],
+    ["Shell", "Zsh"],
+    ["Editor", "Neovim / VS Code"]
+  ]
+}
