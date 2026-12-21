@@ -3,15 +3,15 @@
 **Senior Software Engineer** · Backend & Full Stack · Ceará, Brazil
 
 <picture>
-  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="./assets/svg/terminal-compact-dark.svg">
-  <source media="(max-width: 680px)" srcset="./assets/svg/terminal-compact-light.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="./assets/svg/terminal-compact-dark.svg">
+  <source media="(max-width: 900px)" srcset="./assets/svg/terminal-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/svg/terminal-dark.svg">
   <img width="100%" src="./assets/svg/terminal-light.svg" alt="An ASCII rendering of my illustrated GitHub avatar alongside my engineering focus, Linux workspace and public repository totals. A text version follows in GitHub activity.">
 </picture>
 
 I build backend services and the web applications that use them. My work centers on distributed systems, event-driven processing, authentication and APIs. I care about what happens when a message arrives twice, a dependency goes offline or a transaction fails halfway through.
 
-I’m deepening my work in cloud security and DevSecOps, and studying how to evaluate AI systems before integrating them into applications.
+I’m currently studying cloud security, DevSecOps and how to evaluate AI systems before integrating them into applications.
 
 [Selected projects](#selected-projects) · [Engineering](#engineering) · [Technology](#technology) · [Activity](#github-activity) · [Connect](#connect)
 
@@ -116,15 +116,15 @@ These are topics I’m exploring or plan to explore. The project links above sho
 ## GitHub activity
 
 <picture>
-  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="./assets/svg/activity-compact-dark.svg">
-  <source media="(max-width: 680px)" srcset="./assets/svg/activity-compact-light.svg">
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="./assets/svg/activity-compact-dark.svg">
+  <source media="(max-width: 900px)" srcset="./assets/svg/activity-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/svg/activity-dark.svg">
   <img width="100%" src="./assets/svg/activity-light.svg" alt="Public GitHub activity, contribution streaks and language share. Exact figures and a daily breakdown are linked below.">
 </picture>
 
 [Text version and daily counts](assets/activity.md) · [How I calculate these numbers](CONTRIBUTING.md#metrics)
 
-These totals include learning projects, one-file commits and generated files. They describe repository activity.
+These totals include learning projects, one-file commits and generated files.
 
 ## Education and certifications
 
@@ -138,7 +138,7 @@ These totals include learning projects, one-file commits and generated files. Th
 - **Cybersecurity and governance** · Identity, security controls and risk.
 - **Data science** · Model evaluation, reproducibility and monitoring.
 
-This is a self-directed study plan. I list formal degrees and certifications only with a verifiable credential.
+These are self-directed studies.
 
 </details>
 
