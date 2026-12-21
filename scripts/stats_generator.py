@@ -71,6 +71,10 @@ def summarize(user: dict, repos: list) -> dict:
     }
 
 
+def duration(days: int) -> str:
+    return f"{days} day" if days == 1 else f"{days} days"
+
+
 def readable(stats: dict) -> str:
     from html import escape
 
@@ -94,8 +98,8 @@ def readable(stats: dict) -> str:
         f"- Pull requests opened — {stats['prs']:,}",
         f"- Issues opened — {stats['issues']:,}",
         f"- Active days — {stats['active']:,}",
-        f"- Current streak — {stats['current']} days",
-        f"- Longest streak in this window — {stats['best']} days",
+        f"- Current streak — {duration(stats['current'])}",
+        f"- Longest streak in this window — {duration(stats['best'])}",
         "",
         "## Language share by bytes",
         "",
