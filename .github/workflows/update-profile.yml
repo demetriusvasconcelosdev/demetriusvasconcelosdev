@@ -1,0 +1,58 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config/**
+      - scripts/**
+      - requirements.txt
+      - .github/workflows/update-profile.yml
+
+permissions: {}
+concurrency:
+  group: refresh-public-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'demetriusvasconcelosdev/demetriusvasconcelosdev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Verify generator
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+          python -m unittest discover -s tests
+      - name: Read public data and render the complete snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/main.py
+      - name: Verify the new files before touching the remote
+        run: python scripts/validate.py
+      - name: Publish only changed assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD)
+          for file in assets/svg/{activity,terminal}{,-compact}-{dark,light}.svg assets/activity.md; do
+            git add -- "$file"
+            if ! git diff --cached --quiet -- "$file"; then
+              git commit -m "chore(profile): refresh ${file##*/}" -- "$file"
+            fi
+          done
+          if [[ "$before" != "$(git rev-parse HEAD)" ]]; then
+            git push origin HEAD:refs/heads/main
+          fi
