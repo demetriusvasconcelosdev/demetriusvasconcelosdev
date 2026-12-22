@@ -209,7 +209,16 @@ class Assets(unittest.TestCase):
         out = main.build(
             main.config("profile"), main.config("themes"), result, sample()
         )
-        self.assertEqual(len(out), 9)
+        self.assertEqual(len(out), 17)
+        for name, doc in out.items():
+            if name.startswith("svg/terminal"):
+                self.assertNotIn("Commits", doc)
+                self.assertNotIn("Contrib.", doc)
+            if name.startswith("svg/launch"):
+                self.assertIn("Play DOOM", doc)
+                self.assertIn("prefers-reduced-motion", doc)
+                self.assertNotIn("https://", doc)
+                self.assertEqual("animation:advance" in doc, "still" not in name)
         with TemporaryDirectory() as temp:
             root = Path(temp)
             main.publish(out, root)
