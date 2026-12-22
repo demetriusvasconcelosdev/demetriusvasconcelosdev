@@ -64,8 +64,11 @@ class Canvas:
         self.parts.append("</g>")
 
 
-def terminal(profile: dict, p: dict, stats: dict, raw: bytes, compact=False) -> str:
-    w, h = (440, 1016) if compact else (1024, 682)
+def terminal(profile: dict, p: dict, raw: bytes, compact=False) -> str:
+    w = 440 if compact else 1024
+    x, y, gap = (24, 342, 25) if compact else (484, 102, 27)
+    palette_y = y + 63 + len(profile["fields"]) * gap
+    h = max(624 if compact else 484, palette_y + 38)
     c = Canvas(
         w,
         h,
@@ -87,57 +90,31 @@ def terminal(profile: dict, p: dict, stats: dict, raw: bytes, compact=False) -> 
     )
     c.label(w - 29, 41, "01", 15, "muted", False, "end")
     if compact:
-        c.art(portrait(raw, 86, 31), 35, 78, 370, 237)
-        x, y, gap = 24, 366, 25
+        c.art(portrait(raw, 92, 37), 56, 66, 328, 242)
     else:
-        c.art(portrait(raw), 31, 85, 414, 419)
-        x, y, gap = 484, 105, 27
+        c.art(portrait(raw), 38, 74, 394, 396)
     c.label(x, y, profile["prompt"], 23 if compact else 27, "primary", True)
     c.box(x + (232 if compact else 272), y - 19, 11, 22, "accent", 1, cls="cursor")
     c.box(x, y + 17, w - x - 28, 1, "border")
     for i, (key, value) in enumerate(profile["fields"]):
-        yy = y + 48 + i * gap + (11 if i >= 10 else 0)
+        yy = y + 48 + i * gap + (11 if i >= 8 else 0)
         if len(key) > 10 or len(value) > 26:
             raise ValueError("Terminal field is too long")
         c.label(
-            x, yy, key, 16 if compact else 20, "accent" if i < 10 else "secondary", True
+            x, yy, key, 16 if compact else 20, "accent" if i < 8 else "secondary", True
         )
-        c.label(x + (117 if compact else 148), yy, value, 16 if compact else 20)
+        c.label(x + (105 if compact else 138), yy, value, 16 if compact else 20)
     for i, color in enumerate(
         ["primary", "secondary", "accent", "success", "text", "muted"]
     ):
         c.box(
             x + i * (37 if compact else 41),
-            y + (404 if compact else 431),
+            palette_y,
             33 if compact else 36,
             10,
             color,
             3,
         )
-    top = 801 if compact else 566
-    c.box(15, top, w - 30, h - top - 16, "panel", 11)
-    fields = [
-        ("repos", "Repos"),
-        ("commits", "Commits"),
-        ("stars", "Stars"),
-        ("followers", "Followers"),
-        ("contributions", "Contrib. / 1y"),
-        ("additions", "Lines added"),
-    ]
-    for i, (key, title) in enumerate(fields):
-        cols = 3 if compact else 6
-        center = 15 + (i % cols + 0.5) * (w - 30) / cols
-        yy = top + (i // cols) * 88
-        c.label(
-            center,
-            yy + 43,
-            f"{stats[key]:,}",
-            23 if compact else 26,
-            "primary" if i % 2 == 0 else "text",
-            True,
-            "middle",
-        )
-        c.label(center, yy + 70, title, 14 if compact else 16, "muted", False, "middle")
     return c.render()
 
 
