@@ -42,3 +42,18 @@ REST and GraphQL clients share the same rules for authentication, voting and res
 
 **Go · PostgreSQL**<br>
 A transfer debits one account and credits another in a single database transaction. If either operation fails, both balances stay unchanged.
+
+<details>
+<summary>Profile previews on desktop and mobile</summary>
+
+Run `npm ci` and `npm test` to render the profile locally. The browser checks both color schemes at six widths. Expand the previews below to compare the wide artwork with the compact version.
+
+**Desktop · light theme**
+
+![Desktop profile preview](docs/fluxo/1.png)
+
+**Mobile · dark theme**
+
+<img src="docs/fluxo/2.png" width="330" alt="Compact mobile profile in dark mode">
+
+</details>
