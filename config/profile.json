@@ -4,19 +4,49 @@
   "name": "Demetrius Leonardo",
   "prompt": "demetrius@github",
   "fields": [
-    ["Role", "Senior Software Engineer"],
-    ["Location", "Ceará, Brazil"],
-    ["Focus", "Distributed systems"],
-    ["Backend", "Kotlin, Java, Node.js"],
-    ["Frontend", "React, Vue, Angular"],
-    ["Cloud", "AWS, Kubernetes"],
-    ["Security", "AppSec, IAM, DevSecOps"],
-    ["Exploring", "AI engineering & ML"],
-    ["Languages", "Portuguese, English"],
-    ["Interests", "Security, AI, BJJ"],
-    ["OS", "Arch Linux"],
-    ["WM", "Hyprland"],
-    ["Shell", "Zsh"],
-    ["Editor", "Neovim / VS Code"]
+    [
+      "Role",
+      "Senior Software Engineer"
+    ],
+    [
+      "Location",
+      "Ceará, Brazil"
+    ],
+    [
+      "Focus",
+      "Distributed systems"
+    ],
+    [
+      "Backend",
+      "Java, Kotlin, Go, Node.js"
+    ],
+    [
+      "Frontend",
+      "React, TypeScript"
+    ],
+    [
+      "Data",
+      "PostgreSQL, MongoDB"
+    ],
+    [
+      "Messaging",
+      "RabbitMQ"
+    ],
+    [
+      "Cloud",
+      "AWS, Docker"
+    ],
+    [
+      "OS",
+      "Arch Linux / Hyprland"
+    ],
+    [
+      "Shell",
+      "Zsh"
+    ],
+    [
+      "Editor",
+      "Neovim / VS Code"
+    ]
   ]
 }
