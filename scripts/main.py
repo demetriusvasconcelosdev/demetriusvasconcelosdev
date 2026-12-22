@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from github_client import avatar, collect
+from launcher import launcher
 from stats_generator import readable, summarize
 from svg_generator import dashboard, terminal
 
@@ -19,7 +20,11 @@ def build(profile, themes, stats, raw):
         for compact in (False, True):
             suffix = ("-compact" if compact else "") + "-" + mode + ".svg"
             output["svg/terminal" + suffix] = terminal(
-                profile, themes[mode], stats, raw, compact
+                profile, themes[mode], raw, compact
+            )
+            output["svg/launch" + suffix] = launcher(themes[mode], compact)
+            output["svg/launch-still" + suffix] = launcher(
+                themes[mode], compact, motion=False
             )
             output["svg/activity" + suffix] = dashboard(themes[mode], stats, compact)
     output["activity.md"] = readable(stats)
