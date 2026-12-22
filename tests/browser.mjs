@@ -54,6 +54,19 @@ try {
         .locator("picture img")
         .evaluateAll((els) => els.map((el) => el.currentSrc));
       assert.equal(pictures.length, 2);
+      assert.match(pictures[0], /terminal-/);
+      assert.match(pictures[1], /launch-still-/);
+      assert.deepEqual(await page.locator("h2").allTextContents(), [
+        "Experience",
+        "Selected projects",
+      ]);
+      assert.equal(await page.locator("h3 a").count(), 3);
+      const play = page.getByRole("link", { name: /Play DOOM/ });
+      assert.equal(
+        await play.getAttribute("href"),
+        "https://www.dosgamesarchive.com/play/doom",
+      );
+      assert.equal(await play.locator("picture img").count(), 1);
       for (const url of pictures)
         assert(
           url.endsWith((width <= 900 ? "-compact" : "") + "-" + theme + ".svg"),
@@ -89,7 +102,11 @@ try {
       await page
         .locator("details")
         .evaluateAll((els) => els.forEach((e) => (e.open = false)));
-      // Chromium can animate a nested SVG even with page motion reduced. Capture the settled cursor.
+      // Capture settled frames without triggering viewport changes in nested SVGs.
+      const height = await page.evaluate(
+        () => document.documentElement.scrollHeight,
+      );
+      await page.setViewportSize({ width, height });
       await page.waitForTimeout(2700);
       const full = await page.screenshot({
         fullPage: true,
@@ -118,6 +135,16 @@ assert max(v for _,v in diff.getextrema())<=1,diff.getbbox()
           file,
         ]);
       }
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForFunction(() => {
+        const image = document.querySelector("a picture img");
+        return (
+          image.complete &&
+          image.currentSrc.includes("launch-") &&
+          !image.currentSrc.includes("still")
+        );
+      });
+      await page.emulateMedia({ reducedMotion: "reduce" });
       console.log("PASS", theme, width);
     }
     await page.close();
