@@ -47,7 +47,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           before=$(git rev-parse HEAD)
-          for file in assets/svg/{activity,terminal}{,-compact}-{dark,light}.svg assets/activity.md; do
+          for file in assets/svg/{activity,terminal,launch,launch-still}{,-compact}-{dark,light}.svg assets/activity.md; do
             git add -- "$file"
             if ! git diff --cached --quiet -- "$file"; then
               git commit -m "chore(profile): refresh ${file##*/}" -- "$file"
